@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data: https: file:;" />
+    <title>Log Work</title>
+    <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="timeRangePicker.css"><link rel="stylesheet" href="timeInputs.css"></head>
+  <body>
+    <div class="popup app-shell">
+      <aside class="action-rail" aria-label="Worklog Buddy tabs">
+        <button class="rail-brand" type="button" aria-label="Open check-in with your pet" title="Open check-in with your pet">
+          <img src="../tempobot.png" alt="">
+        </button>
+        <nav class="rail-nav" data-page="log">        </nav>
+        <div class="rail-spacer"></div>
+        <span id="header-user" class="account-initials" tabindex="0"></span>
+        <div class="rail-menu-wrap header-menu-wrap">
+          <button class="rail-action rail-action-icon" id="btn-refresh" title="Refresh issues" type="button" aria-label="Refresh issues">↻</button>
+          <button class="rail-action rail-action-icon" id="btn-header-more" type="button" aria-haspopup="menu" aria-expanded="false" title="More actions" aria-label="More actions">…</button>
+          <div class="header-more-menu" id="header-more-menu" role="menu" hidden>
+            <button class="header-menu-item" id="btn-close" title="Close" type="button" role="menuitem">Close</button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="app-main">
+        <div class="page-titlebar">
+          <div>
+            <h1>Log Work</h1>
+            <button type="button" id="daily-review" aria-description="Review pending entries before submitting them to Tempo.">Review time</button> <strong id="daily-active"></strong> <button type="button" id="daily-undo" aria-description="Undo the last check-in change." hidden>Undo</button>
+          </div>
+        </div>
+
+      <div class="clock-bar" id="clock-bar" hidden>
+        <span class="clock-dot" aria-hidden="true"></span>
+        <span class="clock-label">Clocked in</span>
+        <span class="clock-issue" id="clock-issue">—</span>
+        <span class="clock-elapsed" id="clock-elapsed">0:00</span>
+        <button class="btn btn-primary" id="btn-clock-stop" type="button" title="Clock out and log this session">Clock Out</button>
+        <button class="btn" id="btn-clock-discard" type="button" title="Cancel this session without logging">Cancel</button>
+      </div>
+
+      <details class="calendar-hints" id="calendar-hints" hidden>
+        <summary>Today’s calendar</summary>
+        <div class="calendar-hints-head">
+          <div>
+
+            <div class="calendar-hints-subtitle">Use an event to prepare a draft; nothing is logged automatically.</div>
+          </div>
+          <button class="icon-btn" id="btn-calendar-refresh" type="button" title="Refresh calendar hints">↻</button>
+        </div>
+        <div class="calendar-hints-list" id="calendar-hints-list"></div>
+      </details>
+
+      <div class="calendar-issue-pick" id="calendar-issue-pick" hidden aria-live="polite">
+        <div class="calendar-issue-pick-copy">
+          <span class="calendar-issue-pick-label">Choosing an issue for</span>
+          <strong class="calendar-issue-pick-title" id="calendar-issue-pick-title"></strong>
+          <span class="calendar-issue-pick-help">Search projects, open one, then select the issue to log against.</span>
+        </div>
+        <button class="btn" id="btn-calendar-pick-cancel" type="button">Cancel</button>
+      </div>
+
+      <div class="toolbar">
+        <button class="icon-btn" id="btn-back" title="Back to projects" style="display:none;">←</button>
+        <div id="topic-mode" role="group" aria-label="Find a task">
+          <button class="btn" type="button" aria-pressed="true" id="recommended">Recommended</button>
+          <button class="btn" type="button" aria-pressed="false" id="browse-projects">Projects</button>
+        </div>
+        <input type="text" id="filter" aria-label="Search" placeholder="Search tasks…" />
+        <button class="icon-btn" id="btn-filters" title="Filters" aria-expanded="false">⚑</button>
+      </div>
+
+      <div class="filter-panel" id="filter-panel" hidden>
+        <div class="filter-group">
+          <div class="filter-group-title">Assignee</div>
+          <label class="checkbox">
+            <input type="radio" name="filter-assignee" class="filter-assignee" value="me" checked />
+            <span>Assigned to me</span>
+          </label>
+          <label class="checkbox">
+            <input type="radio" name="filter-assignee" class="filter-assignee" value="all" />
+            <span>Anyone</span>
+          </label>
+        </div>
+        <div class="filter-group">
+          <div class="filter-group-title">Status</div>
+          <label class="checkbox">
+            <input type="checkbox" class="filter-status" value="new" />
+            <span>To Do</span>
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" class="filter-status" value="indeterminate" />
+            <span>In Progress</span>
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" class="filter-status" value="done" />
+            <span>Done</span>
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" class="filter-status" value="undefined" />
+            <span>No category</span>
+          </label>
+        </div>
+        <div class="filter-actions">
+          <button class="btn" id="btn-filters-reset" type="button">Reset</button>
+          <span class="filter-hint">Search bypasses filters. Starred always show.</span>
+        </div>
+      </div>
+
+      <div class="project-heading" id="project-heading" hidden>
+        <div class="project-heading-key" id="ph-key"></div>
+        <div class="project-heading-name" id="ph-name"></div>
+        <button class="btn btn-create" id="btn-new-issue" type="button" title="Create a new issue in this project">+ New Issue</button>
+      </div>
+
+      <div class="issues" id="issues">
+        <div class="empty" id="empty">
+          Loading issues…
+        </div>
+      </div>
+
+      <button id="resume-entry" aria-description="Continue the pending time entry for the issue already created." class="btn" hidden></button>
+      <dialog class="log-dialog" id="composer" aria-labelledby="entry-title">
+        <div class="entry-head">
+          <h2 id="entry-title">Log work</h2>
+          <button id="entry-close" class="icon-btn" aria-label="Cancel entry" title="Cancel entry">×</button>
+        </div>
+        <div id="log-work-issue"></div>
+        <div id="log-time"><input id="date"></div>
+        <textarea id="description" aria-label="Description" placeholder="What did you work on?"></textarea>
+        <div id="entry-message" role="status"></div>
+        <div class="footer">
+          <button class="btn" id="btn-clockin">▶ Clock In</button>
+          <button class="btn" id="entry-cancel">Cancel</button>
+          <button class="btn btn-primary" id="btn-log" aria-description="Log the displayed interval to Tempo for the selected issue.">Log to Tempo</button>
+        </div>
+      </dialog>
+
+      <div class="status-bar" id="status" role="status"></div>
+      </main>
+
+      <div class="modal" id="create-modal" hidden>
+        <div class="modal-backdrop" id="create-modal-backdrop"></div>
+        <div class="modal-dialog" role="dialog" aria-labelledby="create-modal-title" aria-modal="true">
+          <div class="modal-header">
+            <h2 id="create-modal-title">New issue</h2>
+            <button class="icon-btn" id="btn-create-close" title="Close" type="button">✕</button>
+          </div>
+          <div class="modal-body">
+            <div class="field">
+              <label for="new-project">Project</label>
+              <div class="field-readonly" id="new-project">—</div>
+            </div>
+            <div class="row-inline">
+              <div class="field">
+                <label for="new-issuetype">Type</label>
+                <select id="new-issuetype"></select>
+              </div>
+              <div class="field flex-grow">
+                <label for="new-summary">Summary</label>
+                <input type="text" id="new-summary" placeholder="Short title" autocomplete="off" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="new-description">Description <span class="label-dim">(optional)</span></label>
+              <textarea id="new-description" rows="3" placeholder="Details…"></textarea>
+            </div>
+
+            <label><input type="checkbox" id="add-time"> Log time with this issue</label>
+            <div id="new-time" hidden>
+              <div id="new-entry-time"><input id="new-date"></div>
+              <label for="new-worklog-desc">Worklog description</label>
+              <textarea id="new-worklog-desc" rows="2" placeholder="What did you work on?"></textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <div class="modal-msg" id="create-msg"></div>
+            <div class="modal-actions">
+              <button class="btn" id="btn-create-cancel" type="button">Cancel</button>
+              <button class="btn btn-primary" id="btn-create-submit" type="button">Create</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal" id="clockout-modal" hidden>
+        <div class="modal-backdrop" id="clockout-modal-backdrop"></div>
+        <div class="modal-dialog" role="dialog" aria-labelledby="clockout-modal-title" aria-modal="true">
+          <div class="modal-header">
+            <h2 id="clockout-modal-title">Clock out</h2>
+            <button class="icon-btn" id="btn-clockout-close" title="Close" type="button">✕</button>
+          </div>
+          <div class="modal-body">
+            <div class="field">
+              <label>Issue</label>
+              <div id="clockout-issue"></div>
+            </div>
+            <div id="session-time"><input id="clockout-date"></div>
+            <div class="field"><label for="clockout-desc">Description</label>
+              <textarea id="clockout-desc" rows="2" placeholder="What did you work on?"></textarea></div>
+          </div>
+          <div class="modal-footer">
+            <div class="modal-msg" id="clockout-msg" role="status" aria-live="polite"></div>
+            <div class="modal-actions">
+              <button class="btn" id="btn-clockout-discard" aria-description="Stop the timer without logging this session." type="button">Discard session</button>
+              <button class="btn" id="btn-clockout-cancel" aria-description="Close this form and leave the timer running." type="button">Keep timing</button>
+              <button class="btn btn-primary" id="btn-clockout-submit" aria-description="End the timer and log the reviewed interval to Tempo." type="button">Log to Tempo</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="actionRail.js"></script>
+    <script src="buttonHelp.js"></script>
+    <script src="discardDialog.js"></script>
+    <script src="reviewStatus.js"></script>
+    <script src="calendarHints.js"></script>
+    <script src="issuePicker.js"></script>
+    <script src="timeInputs.js"></script>
+    <script src="../src/timeRules.js"></script>
+    <script src="availability.js"></script>
+    <script src="timeGrid.js"></script>
+    <script src="timeRangePicker.js"></script>
+    <script src="worklogEditor.js"></script>
+    <script src="index.js"></script>
+  </body>
+</html>

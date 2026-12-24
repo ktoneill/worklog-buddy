@@ -1,0 +1,15 @@
+node_modules/
+dist/
+out/
+.DS_Store
+*.log
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+pet-appearance.json
+settings.json
+*.ics
+coverage/

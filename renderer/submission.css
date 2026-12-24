@@ -1,0 +1,102 @@
+@import url('./theme.css');
+
+body {
+  margin: 0;
+  padding: 19px 24px;
+  box-sizing: border-box;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    14px var(--type);
+}
+header,
+li,
+.buttons {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+h1,
+strong {
+  margin: 0;
+  font-size: 20px;
+  letter-spacing: -0.4px;
+}
+#context {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+ul {
+  list-style: none;
+  overflow: auto;
+  margin: 16px 0 0;
+  padding: 0;
+  min-height: 0;
+}
+li {
+  min-height: 37px;
+  border-top: 1px solid var(--border);
+}
+li span {
+  overflow-wrap: anywhere;
+  padding: 6px 0;
+}
+li b,
+strong {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+footer {
+  margin-top: auto;
+  border-top: 1px solid var(--border);
+  padding-top: 7px;
+}
+#wait[data-paused="true"] {
+  background: var(--active);
+  color: var(--label);
+  border-color: var(--accent);
+}
+#wait[aria-pressed="true"] { border-color: var(--accent); }
+
+.buttons {
+  margin-top: 9px;
+}
+button {
+  font:
+    600 13px var(--type);
+  cursor: pointer;
+  border: 1px solid var(--border);
+  padding: 10px 14px;
+  border-radius: 8px;
+  color: inherit;
+  background: transparent;
+  flex: 1;
+}
+button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+#wait:hover, #cancel:hover {
+  background: var(--soft);
+}
+#submit {
+  flex: 1.25;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  background: var(--accent);
+  color: var(--accent-fg);
+  border-color: transparent;
+}
+#submit:hover {
+  background: var(--accent-hover);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body { animation: surface-pop 270ms var(--ease-open); }
+  header h1 { animation: tempo-arrive 300ms; }
+}

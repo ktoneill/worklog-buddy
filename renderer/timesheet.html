@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data: https:;" />
+    <title>Timesheet</title>
+    <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="timeRangePicker.css">
+    <link rel="stylesheet" href="timeInputs.css"></head>
+  <body>
+    <div class="timesheet app-shell">
+      <aside class="action-rail" aria-label="Worklog Buddy tabs">
+        <button class="rail-brand" type="button" aria-label="Open check-in with your pet" title="Open check-in with your pet">
+          <img src="../tempobot.png" alt="">
+        </button>
+        <nav class="rail-nav" data-page="timesheet">        </nav>
+        <div class="rail-spacer"></div>
+        <div class="rail-total" id="ts-total">0h 0m</div>
+        <button class="rail-action rail-action-icon" id="ts-close" title="Close" type="button" aria-label="Close">✕</button>
+      </aside>
+
+      <main class="app-main">
+      <div class="ts-header page-titlebar">
+        <div>
+          <h1>Timesheet</h1>
+          <div class="page-subtitle">Review worklogs and turn calendar events into confirmed drafts.</div>
+        </div>
+      </div>
+
+      <div class="ts-controls">
+        <div class="ts-field">
+          <label for="ts-from">From</label>
+          <input type="date" id="ts-from" />
+        </div>
+        <div class="ts-field">
+          <label for="ts-to">To</label>
+          <input type="date" id="ts-to" />
+        </div>
+        <div class="ts-presets">
+          <button class="btn" data-preset="today">Today</button>
+          <button class="btn" data-preset="week">This week</button>
+          <button class="btn" data-preset="lastweek">Last week</button>
+          <button class="btn" data-preset="month">This month</button>
+        </div>
+        <div class="ts-view-toggle" role="tablist" aria-label="View">
+          <button class="btn ts-view-btn is-active" data-view="list">List</button>
+          <button class="btn ts-view-btn" data-view="blocks">Blocks</button>
+        </div>
+        <div class="ts-actions">
+          <button class="btn btn-primary" id="ts-refresh" aria-description="Reload worklogs and calendar hints for these dates.">Refresh</button>
+        </div>
+      </div>
+
+      <div class="day-summary"><strong id="daily-active"></strong> <button id="daily-undo" class="btn" hidden>Undo</button> <button type="button" id="daily-review" aria-description="Review pending entries before submitting them to Tempo.">Review time</button></div>
+      <section class="ts-draft-review" id="ts-draft-review" hidden aria-labelledby="ts-draft-title">
+        <strong id="ts-draft-title"></strong>
+        <button type="button" class="btn" id="open-pending">Review pending</button>
+      </section>
+
+      <div class="ts-body" id="ts-body">
+        <div class="empty" id="ts-empty">Pick a range and click Refresh.</div>
+      </div>
+
+      <div class="status-bar" id="ts-status"></div>
+      </main>
+    </div>
+
+    <!-- Edit worklog modal -->
+    <div class="ts-modal" id="edit-modal" hidden>
+      <div class="ts-modal-backdrop" id="edit-modal-backdrop"></div>
+      <div class="ts-modal-dialog" role="dialog" aria-labelledby="edit-modal-title" aria-modal="true">
+        <div class="ts-modal-header">
+          <h2 id="edit-modal-title">Edit worklog</h2>
+          <button class="icon-btn" id="edit-modal-close" title="Cancel" type="button">✕</button>
+        </div>
+        <div class="ts-modal-body">
+          <div class="ts-modal-warn" id="edit-modal-warn">
+            Saving updates this entry in Tempo. You can edit your own entries for this month.
+          </div>
+          <div class="ts-modal-field">
+            <label>Issue</label>
+            <div id="edit-issue-picker"></div>
+          </div>
+          <div id="edit-time"><input id="edit-date"></div>
+          <div class="ts-modal-field">
+            <label for="edit-desc">Description</label>
+            <textarea id="edit-desc" rows="3"></textarea>
+          </div>
+        </div>
+        <div class="ts-modal-footer">
+          <div class="ts-modal-msg" id="edit-modal-msg"></div>
+          <div class="ts-modal-actions">
+            <button class="btn" id="edit-cancel" type="button">Cancel</button>
+            <button class="btn btn-primary" id="edit-submit" aria-description="Update this existing worklog in Tempo." type="button">Save changes</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Delete worklog confirmation modal -->
+    <div class="ts-modal" id="delete-modal" hidden>
+      <div class="ts-modal-backdrop" id="delete-modal-backdrop"></div>
+      <div class="ts-modal-dialog" role="dialog" aria-labelledby="delete-modal-title" aria-modal="true">
+        <div class="ts-modal-header">
+          <h2 id="delete-modal-title">Delete worklog</h2>
+          <button class="icon-btn" id="delete-modal-close" title="Cancel" type="button">✕</button>
+        </div>
+        <div class="ts-modal-body">
+          <div class="ts-modal-warn ts-modal-warn--danger" id="delete-modal-warn">
+            Permanently delete this worklog from Tempo? This cannot be undone.
+          </div>
+          <div class="ts-modal-delete-summary" id="delete-summary"></div>
+        </div>
+        <div class="ts-modal-footer">
+          <div class="ts-modal-msg" id="delete-modal-msg"></div>
+          <div class="ts-modal-actions">
+            <button class="btn" id="delete-cancel" type="button">Cancel</button>
+            <button class="btn btn-danger" id="delete-submit" aria-description="Permanently remove this worklog from Tempo." type="button">Delete worklog</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="actionRail.js"></script>
+    <script src="buttonHelp.js"></script>
+    <script src="reviewStatus.js"></script>
+    <script src="calendarHints.js"></script>
+    <script src="issuePicker.js"></script>
+    <script src="timeInputs.js"></script>
+    <script src="../src/timeRules.js"></script>
+    <script src="availability.js"></script>
+    <script src="timeGrid.js"></script>
+    <script src="timeRangePicker.js"></script>
+    <script src="worklogEditor.js"></script>
+    <script src="timesheet.js"></script>
+  </body>
+</html>

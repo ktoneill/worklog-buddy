@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 838" width="1120" height="838" role="img" aria-labelledby="title desc">
+<title id="title">Worklog Buddy · From work to a worklog</title>
+<desc id="desc">Check-ins stay local until reviewed and submitted. Manual entries and clock sessions use an explicit Log to Tempo action. All confirmed time appears in Timesheet.</desc>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="#71839b"/></marker></defs>
+<rect width="1120" height="838" fill="#f5f7fa" rx="20"/>
+<g font-family="Inter, -apple-system, Arial, sans-serif">
+<text x="38" y="42" fill="#97500a" font-size="14" font-weight="700" text-anchor="start">TEMPO TRAY    /    USER FLOW</text>
+<text x="38" y="84" fill="#18263c" font-size="32" font-weight="700" text-anchor="start">How work becomes a worklog</text>
+<text x="1082" y="46" fill="#904400" font-size="15" font-weight="600" text-anchor="end">Amber holds local time</text>
+<text x="1082" y="75" fill="#085f47" font-size="15" font-weight="600" text-anchor="end">Green sends time to Tempo</text>
+<text x="202" y="133" fill="#52647b" font-size="15" font-weight="700" text-anchor="middle">01   QUICK CHECK-IN</text>
+<path d="M202 228v37" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M202 346v37" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M202 464v37" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M202 582v37" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="560" y="133" fill="#52647b" font-size="15" font-weight="700" text-anchor="middle">02   COMPLETED WORK</text>
+<path d="M560 228v37" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M560 346v37" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="918" y="133" fill="#52647b" font-size="15" font-weight="700" text-anchor="middle">03   LIVE TIMER</text>
+<path d="M918 228v37" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M918 346v37" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M918 464v37" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="37.0" y="152" width="330" height="76" rx="12" fill="#fff" stroke="#cfd9e5"/>
+<text x="202" y="183" fill="#18263c" font-size="18" font-weight="650" text-anchor="middle">Reminder or Tempo pet</text>
+<text x="202" y="208" fill="#52647b" font-size="15" font-weight="400" text-anchor="middle">Choose a topic in the popup</text>
+<rect x="37.0" y="270" width="330" height="76" rx="12" fill="#fff5e6" stroke="#efb76d"/>
+<text x="202" y="301" fill="#904400" font-size="18" font-weight="650" text-anchor="middle">Save locally and close</text>
+<text x="202" y="326" fill="#52647b" font-size="15" font-weight="400" text-anchor="middle">Same topic extends · Switch starts new</text>
+<rect x="37.0" y="388" width="330" height="76" rx="12" fill="#fff" stroke="#cfd9e5"/>
+<text x="202" y="419" fill="#18263c" font-size="18" font-weight="650" text-anchor="middle">Review time</text>
+<text x="202" y="444" fill="#52647b" font-size="15" font-weight="400" text-anchor="middle">Resolve flags and select ready rows</text>
+<rect x="37.0" y="506" width="330" height="76" rx="12" fill="#fff" stroke="#cfd9e5"/>
+<text x="202" y="537" fill="#18263c" font-size="18" font-weight="650" text-anchor="middle">Submit selected</text>
+<text x="202" y="562" fill="#52647b" font-size="15" font-weight="400" text-anchor="middle">Check project totals · Cancel or wait</text>
+<rect x="37.0" y="624" width="330" height="76" rx="12" fill="#e3f5ee" stroke="#70b99e"/>
+<text x="202" y="655" fill="#085f47" font-size="18" font-weight="650" text-anchor="middle">Submit now or after 3s</text>
+<text x="202" y="680" fill="#52647b" font-size="15" font-weight="400" text-anchor="middle">Hover pauses the countdown</text>
+<rect x="395.0" y="152" width="330" height="76" rx="12" fill="#fff" stroke="#cfd9e5"/>
+<text x="560" y="183" fill="#18263c" font-size="18" font-weight="650" text-anchor="middle">Log Work</text>
+<text x="560" y="208" fill="#52647b" font-size="15" font-weight="400" text-anchor="middle">Recommended or Projects → issue</text>
+<rect x="395.0" y="270" width="330" height="76" rx="12" fill="#fff" stroke="#cfd9e5"/>
+<text x="560" y="301" fill="#18263c" font-size="18" font-weight="650" text-anchor="middle">Compact dialog</text>
+<text x="560" y="326" fill="#52647b" font-size="15" font-weight="400" text-anchor="middle">Check date, range and description</text>
+<rect x="395.0" y="506" width="330" height="76" rx="12" fill="#e3f5ee" stroke="#70b99e"/>
+<text x="560" y="537" fill="#085f47" font-size="18" font-weight="650" text-anchor="middle">Log to Tempo</text>
+<text x="560" y="562" fill="#52647b" font-size="15" font-weight="400" text-anchor="middle">Return to the same list on success</text>
+<path d="M560 346V501" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="573" y="411" fill="#52647b" font-size="15" font-weight="500" text-anchor="start">Free interval</text>
+<text x="573" y="434" fill="#52647b" font-size="15" font-weight="500" text-anchor="start">and valid issue</text>
+<rect x="753.0" y="152" width="330" height="76" rx="12" fill="#fff" stroke="#cfd9e5"/>
+<text x="918" y="183" fill="#18263c" font-size="18" font-weight="650" text-anchor="middle">Log Work → issue</text>
+<text x="918" y="208" fill="#52647b" font-size="15" font-weight="400" text-anchor="middle">Choose Clock In in the dialog</text>
+<rect x="753.0" y="270" width="330" height="76" rx="12" fill="#fff5e6" stroke="#efb76d"/>
+<text x="918" y="301" fill="#904400" font-size="18" font-weight="650" text-anchor="middle">Running timer</text>
+<text x="918" y="326" fill="#52647b" font-size="15" font-weight="400" text-anchor="middle">Keep working until Clock Out</text>
+<rect x="753.0" y="388" width="330" height="76" rx="12" fill="#fff" stroke="#cfd9e5"/>
+<text x="918" y="419" fill="#18263c" font-size="18" font-weight="650" text-anchor="middle">Clock Out</text>
+<text x="918" y="444" fill="#52647b" font-size="15" font-weight="400" text-anchor="middle">Review the session and description</text>
+<rect x="753.0" y="506" width="330" height="76" rx="12" fill="#e3f5ee" stroke="#70b99e"/>
+<text x="918" y="537" fill="#085f47" font-size="18" font-weight="650" text-anchor="middle">Log to Tempo</text>
+<text x="918" y="562" fill="#52647b" font-size="15" font-weight="400" text-anchor="middle">End the session and log the time</text>
+<path d="M202 700V743" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M560 582V743" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M918 582V743" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="37.0" y="748" width="1046" height="76" rx="12" fill="#fff" stroke="#cfd9e5"/>
+<text x="560" y="779" fill="#18263c" font-size="18" font-weight="650" text-anchor="middle">Timesheet   ·   Confirmed worklogs</text>
+<text x="560" y="804" fill="#52647b" font-size="15" font-weight="400" text-anchor="middle">Inspect, edit or fill an open interval. Pending check-ins remain in Review time.</text>
+</g></svg>

@@ -1,0 +1,77 @@
+@import url('./timeGrid.css');
+.worklog-time .tr-trigger {
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  font-size: 13px;
+  height: 32px;
+  min-width: 194px;
+  font-variant-numeric: tabular-nums;
+  white-space: pre;
+}
+.tr-trigger:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--label);
+}
+.worklog-time .tr-trigger[aria-expanded="true"] {
+  border-color: var(--accent);
+  background: var(--active);
+}
+.tr-picker {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--paper);
+  box-shadow: 0 10px 36px rgb(15 23 42 / 22%), 0 2px 6px rgb(15 23 42 / 9%);
+  color: var(--ink);
+  font: 13px/1.4 var(--type);
+  overflow: auto;
+}
+.tr-picker:popover-open {
+  display: grid;
+  grid-template-rows: auto auto minmax(100px, 1fr);
+  gap: 4px;
+}
+.tr-picker .tg-grid { height: auto; margin: 0; }
+.tr-picker .tr-hint { grid-row: 2; margin: 0; }
+.tr-picker .tr-hint:empty, .tr-picker:has(.tr-hint:not(:empty)) .tr-bounds { display: none; }
+.tr-summary { display: flex; align-items: center; gap: 4px; }
+.tr-summary button {
+  background: transparent;
+  color: var(--label);
+  font: 600 13px var(--type);
+  font-variant-numeric: tabular-nums;
+  border: none;
+  padding: 4px 5px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.tr-summary .tr-fill, .tr-summary .tr-use { margin-left: auto; font-size: 12px; }
+.tr-summary button[hidden] { display: none; }
+.tr-summary button:hover:not(:disabled), .tr-summary button[aria-pressed='true'],
+.tr-summary .tr-use { background: var(--active); }
+.tr-summary button:disabled { color: var(--muted); cursor: default; }
+.tr-hint, .tr-bounds { font-size: 11px; color: var(--muted); padding: 0 5px; }
+.tr-picker .tg-block { padding-inline: 6px; font-size: 11px; }
+@media (prefers-reduced-motion: no-preference) {
+  .tr-picker {
+    clip-path: inset(var(--tr-origin) round 7px);
+    opacity: 0;
+    transition: clip-path 110ms ease-in, opacity 110ms ease-in,
+      overlay 110ms allow-discrete, display 110ms allow-discrete;
+  }
+  .tr-picker:popover-open {
+    clip-path: inset(-40px round 7px);
+    opacity: 1;
+    transition-duration: 225ms, 140ms, 225ms, 225ms;
+    transition-timing-function: var(--spring), var(--ease-open), linear, linear;
+    @starting-style {
+      clip-path: inset(var(--tr-origin) round 7px);
+      opacity: 0;
+    }
+  }
+}

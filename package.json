@@ -1,0 +1,82 @@
+{
+  "name": "worklog-buddy",
+  "version": "0.3.1",
+  "description": "Independent desktop companion for Jira and Tempo worklogs",
+  "main": "main.js",
+  "author": "Kyle O\u2019Neill",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --enable-logging",
+    "benchmark:history": "node scripts/history-benchmark.cjs",
+    "test": "node --test",
+    "check:assets": "node scripts/check-assets.cjs",
+    "probe:review": "node scripts/review-probes.cjs",
+    "smoke:prompt": "node scripts/prompt-smoke.cjs",
+    "preview:forms": "electron . --preview-forms",
+    "smoke:forms": "node scripts/phase5-smoke.cjs",
+    "preview:prompt": "electron . --preview-nag --sample-topic",
+    "screenshots:demo": "electron . --capture-demo-screenshots",
+    "pack": "electron-builder --dir",
+    "pack:mac": "electron-builder --mac dir",
+    "dist": "electron-builder --mac --win --linux --publish never",
+    "dist:mac": "electron-builder --mac --publish never",
+    "dist:win": "electron-builder --win --publish never",
+    "dist:linux": "electron-builder --linux --publish never",
+    "demo": "electron . --preview-forms",
+    "smoke:pet": "node scripts/pet-smoke.cjs"
+  },
+  "dependencies": {
+    "electron-store": "^8.2.0",
+    "ical-expander": "^3.2.0",
+    "keytar": "^7.9.0"
+  },
+  "devDependencies": {
+    "electron": "^42.3.0",
+    "electron-builder": "^26.8.1"
+  },
+  "build": {
+    "appId": "com.local.worklogbuddy",
+    "productName": "Worklog Buddy",
+    "asar": true,
+    "npmRebuild": true,
+    "publish": null,
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "renderer/**/*",
+      "assets/**/*",
+      "tempobot.png",
+      "build/tempo-icon.png",
+      "build/icon.icns"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "icon": "build/icon.icns",
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.inherit.plist",
+      "target": [
+        "dmg"
+      ]
+    },
+    "win": {
+      "icon": "build/tempo-icon.png",
+      "target": [
+        "nsis"
+      ]
+    },
+    "linux": {
+      "icon": "build/tempo-icon.png",
+      "category": "Utility",
+      "target": [
+        "AppImage"
+      ]
+    }
+  }
+}

@@ -1,0 +1,80 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data: https:"
+    />
+    <title>Review time</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="checkpointReview.css" />
+    <link rel="stylesheet" href="timeRangePicker.css">
+    <link rel="stylesheet" href="timeInputs.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="action-rail" aria-label="Worklog Buddy tabs">
+        <button class="rail-brand" type="button" aria-label="Open check-in with your pet" title="Open check-in with your pet">
+          <img src="../tempobot.png" alt="">
+        </button>
+        <nav class="rail-nav" data-page="review"></nav>
+      </aside>
+    <main class="review-shell">
+      <header>
+        <button id="back" aria-description="Return to the previous screen with your draft intact." type="button">← Back</button>
+        <h1>Review time</h1>
+        <button id="refresh" aria-description="Reload entries and check for changes.">Refresh</button>
+      </header>
+      <div class="review-tools">
+        <div class="ranges">
+          <button data-range="today">Today</button><button data-range="older">Older</button
+          ><button data-range="all">All dates</button>
+        </div>
+        <label>Date <input id="date" type="date" /></label
+        ><label
+          >Source
+          <select id="source">
+            <option value="all">All sources</option>
+            <option value="checkpoint">Check-ins</option>
+            <option value="mcp">Imported drafts</option>
+          </select></label
+        ><label><input id="history" type="checkbox" /> Include history</label>
+      </div>
+      <div class="metrics">
+        <div><span id="logged-label">Logged today</span><strong id="logged">—</strong></div>
+        <div><span>Ready to submit</span><strong id="ready-total">—</strong></div>
+        <div><span>Needs attention</span><strong id="attention-total">—</strong></div>
+      </div>
+      <div id="message" role="status"></div>
+      <div id="rows"></div>
+      <footer>
+        <label><input id="select-all" type="checkbox" /> Select all ready</label>
+        <span id="summary" role="status"></span>
+        <button id="discard" aria-description="Discard the selected local entries without logging them to Tempo.">Discard selected</button>
+        <button id="approve" class="primary" title="Review project totals before automatic submission in 3 seconds">Submit selected…</button>
+      </footer>
+    </main>
+    </div>
+    <dialog id="issue-dialog">
+      <header>
+        <h2>Choose the Jira issue</h2>
+        <button id="close-picker" class="btn">Cancel</button>
+      </header>
+      <div id="issue-picker"></div>
+      <div id="picker-message" role="status"></div>
+    </dialog>
+    <script src="actionRail.js"></script>
+    <script src="buttonHelp.js"></script>
+    <script src="discardDialog.js"></script>
+    <script src="issuePicker.js"></script>
+    <script src="timeInputs.js"></script>
+    <script src="../src/timeRules.js"></script>
+    <script src="availability.js"></script>
+    <script src="timeGrid.js"></script>
+    <script src="timeRangePicker.js"></script>
+    <script src="worklogEditor.js"></script>
+    <script src="reviewModel.js"></script>
+    <script src="checkpointReview.js"></script>
+  </body>
+</html>

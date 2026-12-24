@@ -1,0 +1,96 @@
+@import url('./theme.css');
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+button {
+  font: inherit;
+}
+
+.pet {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.pet-sprite-wrap {
+  position: absolute;
+  z-index: 1;
+  right: 15px;
+  bottom: 0;
+  width: 160px;
+  height: 202px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+}
+
+.pet-sprite-wrap:active {
+  cursor: grabbing;
+}
+
+.pet-sprite-wrap:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 8px 10px;
+  border: 2px solid var(--focus);
+  border-radius: 46%;
+}
+
+.pet-sprite {
+  display: block;
+  width: 152px;
+  height: 202px;
+  margin: 0 auto;
+  background-image: url("assets/tempo-pet-sprite.png");
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  background-size: 400% 100%;
+  filter: drop-shadow(0 8px 7px rgba(0, 0, 0, 0.28));
+  transform-origin: 50% 88%;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pet.checking-in .pet-sprite {
+    animation: tempo-greeting 520ms ease-out;
+  }
+}
+@keyframes tempo-greeting {
+  0%, 65%, 100% { transform: translateY(0); }
+  12% { transform: scale(1.06,.91) skewX(3deg); }
+  34% { transform: translateY(-12px) rotate(-6deg) scale(.97,1.06); }
+  57% { transform: scale(1.05,.94) rotate(3deg); }
+  82% { transform: translateY(-3px); }
+}
+
+.pet-sprite[data-sheet="sleep"] {
+  background-image: url("assets/tempo-pet-sleep.png");
+  /* Sleep frames are square. Preserve that aspect ratio instead of stretching
+     the lying pose to the awake frame's tall 3:4 shape. */
+  background-size: 300% auto;
+  background-position-y: calc(100% + 8px);
+}
+
+/* User-supplied artwork is a static image, not an animation sprite sheet. */
+.pet-sprite.custom-appearance,
+.pet-sprite.custom-appearance[data-sheet="sleep"] {
+  background-size: contain;
+  background-position: center bottom !important;
+}

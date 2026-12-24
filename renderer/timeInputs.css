@@ -1,0 +1,163 @@
+input.tempo-hours-input {
+  font: inherit;
+  font-size: 12px;
+  min-height: 28px;
+  padding: 4px 6px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: var(--text);
+  background: var(--bg-elev);
+  font-variant-numeric: tabular-nums;
+}
+input.tempo-hours-input {
+  width: 76px;
+}
+input.tempo-hours-input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.worklog-time {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px;
+}
+.worklog-time label {
+  display: grid;
+  gap: 4px;
+  color: var(--text-dim);
+  font-size: 12px;
+}
+.worklog-time input:not([type='checkbox']) {
+  box-sizing: border-box;
+  min-width: 0;
+  height: 32px;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 6px;
+}
+.worklog-note {
+  margin: 6px 0 4px;
+  font-size: 12px;
+  color: var(--text-dim);
+  line-height: 1.4;
+}
+.worklog-note.invalid {
+  color: var(--danger);
+}
+#composer {
+  max-height: 65vh;
+  overflow: auto;
+  flex-shrink: 0;
+}
+#composer textarea {
+  min-height: 48px;
+}
+#composer .footer,
+.ts-composer-footer,
+.ts-list-composer-footer {
+  position: sticky;
+  bottom: 0;
+  background: var(--bg-elev);
+  padding: 8px 0;
+  z-index: 2;
+}
+body:has(#composer[style*='flex']) .calendar-hints {
+  display: none;
+}
+.modal-dialog .modal-body,
+.ts-modal-body {
+  overflow-y: auto;
+  min-height: 0;
+}
+.modal-dialog,
+.ts-modal-dialog {
+  max-height: 94vh;
+  display: flex;
+  flex-direction: column;
+}
+.modal-footer,
+.ts-modal-footer,
+.modal-header,
+.ts-modal-header {
+  flex-shrink: 0;
+}
+#clockout-modal .modal-footer {
+  flex-direction: column;
+  align-items: stretch;
+}
+#clockout-msg {
+  flex: none;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+#clockout-msg:empty { display: none; }
+#clockout-modal .modal-actions {
+  width: 100%;
+  flex-wrap: wrap;
+}
+#btn-clockout-discard {
+  margin-right: auto;
+  color: var(--danger);
+  background: transparent;
+}
+#btn-clockin {
+  margin-right: auto;
+}
+.ts-composer,
+.ts-list-composer {
+  width: min(600px, 94vw);
+  max-height: 88vh;
+  overflow: auto;
+}
+.tempo-issue-picker-chosen-copy,
+.tempo-issue-picker-row {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.tempo-issue-picker-chosen-copy .tempo-issue-picker-summary,
+.issue .summary,
+.kanban-card .summary {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  display: block;
+}
+.issue .key,
+.kanban-card .key,
+.tempo-issue-picker-key {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.tempo-issue-picker-results {
+  max-height: min(25vh, 185px);
+}
+#new-time[hidden] {
+  display: none;
+}
+.kanban-card-key {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.kanban-card-header {
+  flex-wrap: wrap;
+}
+
+.available-time {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  line-height: 1.5;
+  flex-wrap: wrap;
+  max-height: 5em;
+  overflow-y: auto;
+}
+.available-time > span:empty { display:none; }
+.available-time > .btn { padding: 3px 8px; }

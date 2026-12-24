@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data: https:;" />
+    <title>Kanban Board</title>
+    <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="timeRangePicker.css">
+    <link rel="stylesheet" href="timeInputs.css"></head>
+  <body>
+    <div class="kanban-window app-shell">
+      <aside class="action-rail" aria-label="Worklog Buddy tabs">
+        <button class="rail-brand" type="button" aria-label="Open check-in with your pet" title="Open check-in with your pet">
+          <img src="../tempobot.png" alt="">
+        </button>
+        <nav class="rail-nav" data-page="kanban">        </nav>
+        <div class="rail-spacer"></div>
+        <button class="rail-action rail-action-icon" id="btn-close" title="Close" type="button" aria-label="Close">✕</button>
+      </aside>
+
+      <main class="app-main">
+      <div class="page-titlebar kanban-titlebar">
+        <div>
+          <h1>Kanban Board</h1>
+          <div class="page-subtitle">Review assigned board work and log against cards.</div>
+        </div>
+        <button class="btn" id="btn-refresh" title="Refresh board" type="button">Refresh</button>
+      </div>
+
+      <div class="kanban-toolbar">
+        <div class="kanban-board-title" id="board-name">Loading…</div>
+        <div class="kanban-board-meta" id="board-meta"></div>
+      </div>
+
+      <div class="kanban-board-wrap">
+        <div class="kanban-board" id="kanban-board">
+          <div class="empty" id="kanban-empty">Loading board…</div>
+        </div>
+      </div>
+
+      <div class="status-bar" id="status"></div>
+      </main>
+
+      <div class="modal" id="worklog-modal" hidden>
+        <div class="modal-backdrop" id="worklog-modal-backdrop"></div>
+        <div class="modal-dialog" role="dialog" aria-labelledby="worklog-modal-title" aria-modal="true">
+          <div class="modal-header">
+            <h2 id="worklog-modal-title">Log work</h2>
+            <button class="icon-btn" id="btn-modal-close" title="Close" type="button">✕</button>
+          </div>
+          <div class="modal-body">
+            <div class="field">
+              <label for="worklog-issue">Issue</label>
+              <div id="worklog-issue"></div>
+            </div>
+            <div id="board-time"><input id="worklog-date"></div>
+            <div class="field">
+              <label for="worklog-description">Description</label>
+              <textarea id="worklog-description" rows="2" placeholder="What did you work on?"></textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <div class="modal-msg" id="worklog-msg"></div>
+            <div class="modal-actions">
+              <button class="btn" id="btn-modal-cancel" type="button">Cancel</button>
+              <button class="btn btn-primary" id="btn-modal-submit" aria-description="Log the displayed interval to Tempo for the selected issue." type="button">Log to Tempo</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="actionRail.js"></script>
+    <script src="buttonHelp.js"></script>
+    <script src="issuePicker.js"></script>
+    <script src="timeInputs.js"></script>
+    <script src="../src/timeRules.js"></script>
+    <script src="availability.js"></script>
+    <script src="timeGrid.js"></script>
+    <script src="timeRangePicker.js"></script>
+    <script src="worklogEditor.js"></script>
+    <script src="kanban.js"></script>
+  </body>
+</html>

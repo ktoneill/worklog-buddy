@@ -1,0 +1,201 @@
+:root {
+  color-scheme: light dark;
+  --paper: #fff;
+  --ink: #182537;
+  --muted: #526274;
+  --line: #e4e8ed;
+  --soft: #f5f7fa;
+  --active: #fff6e9;
+  --accent: #eb8a15;
+  --label: #934500;
+  --focus: #1767bc;
+  --error: #ad2828;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #19202c;
+    --ink: #f3f5fa;
+    --muted: #bbc6d5;
+    --line: #343e4c;
+    --soft: #242e3d;
+    --active: #362c21;
+    --label: #ffbd68;
+    --focus: #94caff;
+    --error: #ffafac;
+  }
+}
+
+/* Every renderer uses the same palette, including native form controls. */
+:root {
+  --type: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --bg: var(--soft);
+  --bg-elev: var(--paper);
+  --bg-hover: var(--soft);
+  --border: var(--line);
+  --text: var(--ink);
+  --text-dim: var(--muted);
+  --accent-hover: #ffa538;
+  --accent-fg: #23180a;
+  --danger: var(--error);
+  --ok: light-dark(#137447, #82dfad);
+  --warn: var(--label);
+  --info: var(--focus);
+  --shadow-sm: 0 1px 2px #101c2e08;
+  --shadow-md: 0 4px 14px #101c2e12;
+  --shadow-lg: 0 12px 36px #101c2e29;
+  --title-size: 20px;
+  --title-spacing: -0.55px;
+  --control-radius: 7px;
+  --row-radius: 9px;
+  font-family: var(--type);
+}
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+button,
+input,
+select,
+textarea,
+a {
+  -webkit-app-region: no-drag;
+}
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+[hidden] {
+  display: none !important;
+}
+
+/* Top layer keeps help inside the viewport even in scrolling editors. */
+#button-help {
+  white-space: pre-line;
+  max-height: calc(100vh - 12px);
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  max-width: min(300px, calc(100vw - 12px));
+  box-sizing: border-box;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: var(--control-radius);
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: var(--shadow-md);
+  font: 500 12px/1.4 var(--type);
+  overflow-wrap: anywhere;
+  pointer-events: none;
+  -webkit-app-region: no-drag;
+}
+
+/* Keep controls stationary while pointer and keyboard focus move between rows. */
+:root {
+  --ease-open: cubic-bezier(.2, .75, .25, 1);
+  --spring: cubic-bezier(.2, 1.55, .38, 1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :where(button, .issue, .rail-action, .tempo-issue-picker-row) {
+    transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+  }
+
+  /* Page loads leave the action rail in place. Avoid transforming containers
+     that own fixed menus and pointer-positioned controls. */
+  .app-shell > main, [data-settings]:not([hidden]), .tempo-issue-picker-browser:not([hidden]),
+  .tempo-issue-picker-chosen:not([hidden]), #browse:not([hidden]), .filter-panel:not([hidden]) {
+    animation: content-in 235ms cubic-bezier(.45,0,.18,1);
+  }
+  .app-main:has(.ts-view-btn.is-active[data-view="blocks"]) .ts-body,
+  .app-main:has(#browse-projects[aria-pressed="true"]) .issues,
+  #browse:not([hidden]) ~ #issues { animation: content-in 235ms cubic-bezier(.45,0,.18,1); }
+  .app-main:has(.ts-view-btn.is-active[data-view="list"]) .ts-body,
+  .app-main:has(#recommended[aria-pressed="true"]) .issues,
+  #browse[hidden] ~ #issues { animation: content-back 235ms cubic-bezier(.45,0,.18,1); }
+  /* Tilt the artwork and headings, leaving the hit areas and form geometry fixed. */
+  .rail-action:is(:hover, :focus-visible) .rail-icon,
+  .rail-brand:is(:hover, :focus-visible) img { animation: tempo-hop 390ms ease-out; }
+  .rail-action.is-active .rail-icon { animation: tempo-hop 390ms ease-out; }
+  @keyframes tempo-hop {
+    28% { transform: translateY(-4px) rotate(-12deg) scale(1.14); }
+    53% { transform: translateY(1px) rotate(7deg) scale(1.06,.93); }
+    76% { transform: translateY(-1px) rotate(-3deg); }
+  }
+  :is(.page-titlebar, .review-shell > header, .modal-header, .ts-modal-header, .log-dialog) :is(h1,h2),
+  body[data-kind] header h1, #event-title, #match-label, .tr-bounds, .pet-calendar-head strong {
+    transform-origin: left center;
+    animation: tempo-arrive 300ms both;
+  }
+  @keyframes tempo-arrive {
+    0% { opacity: 0; transform: translateX(-10px) skewX(-9deg) scaleX(.94); }
+    54% { opacity: 1; transform: translateX(3px) skewX(3deg) scaleX(1.015); }
+    78% { transform: translateX(-1px) skewX(-1deg); }
+    100% { transform: none; }
+  }
+  /* Reveal surfaces without moving their anchors or creating a containing
+     block around fixed controls. The leading edge accelerates, then settles. */
+  @keyframes content-in {
+    from { opacity: .2; clip-path: polygon(-8% -8%, 12% -8%, 0 108%, -8% 108%); }
+    72% { opacity: 1; clip-path: polygon(-8% -8%, 106% -8%, 99% 108%, -8% 108%); }
+    to { clip-path: polygon(-8% -8%, 108% -8%, 108% 108%, -8% 108%); }
+  }
+  @keyframes content-back {
+    from { opacity: .3; clip-path: inset(-12px 0 -12px 85%); }
+    to { clip-path: inset(-12px); }
+  }
+  @keyframes surface-pop {
+    0% { opacity: .1; clip-path: inset(0 32% 82% 0 round 12px); }
+    65% { opacity: 1; clip-path: inset(-30px round 12px); }
+    84% { clip-path: inset(-6px round 12px); }
+    100% { clip-path: inset(-42px round 12px); }
+  }
+  #event-editor:not([hidden]), .review-row .editor, .ts-composer,
+  .modal-dialog, .ts-modal-dialog, dialog[open], body > #agenda + header {
+    animation: surface-pop 270ms var(--ease-open);
+  }
+  details::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    block-size: 0;
+    opacity: 0;
+    transition: block-size 240ms var(--spring), opacity 180ms ease,
+      content-visibility 240ms allow-discrete;
+  }
+  details[open]::details-content { block-size: auto; opacity: 1; }
+  .tempo-issue-picker-results:not(:empty), .settings-tabs button[aria-pressed="true"] {
+    animation: content-in 220ms cubic-bezier(.45,0,.18,1);
+  }
+  dialog::backdrop {
+    transition: opacity 150ms ease-out, display 150ms allow-discrete, overlay 150ms allow-discrete;
+  }
+  dialog:not([open])::backdrop { opacity: 0; }
+  @starting-style { dialog[open]::backdrop { opacity: 0; } }
+
+
+  :is(.modal, .ts-modal, .header-more-menu, #options, dialog) {
+    transition: opacity 115ms ease, display 115ms allow-discrete, overlay 115ms allow-discrete;
+  }
+  :is(.modal, .ts-modal, .header-more-menu, #options)[hidden], dialog:not([open]) {
+    opacity: 0;
+    pointer-events: none;
+  }
+  :is(.header-more-menu, #options) {
+    clip-path: inset(-40px round 10px);
+    transition-property: opacity, display, overlay, translate, scale, transform, clip-path;
+    transition-duration: 125ms;
+    transition-timing-function: var(--ease-open);
+    transition-behavior: allow-discrete;
+  }
+  :is(.header-more-menu, #options):not([hidden]) {
+    transition-duration: 160ms, 280ms, 280ms, 280ms, 280ms, 280ms, 215ms;
+    transition-timing-function: ease-out, linear, linear, var(--spring), var(--spring), var(--spring), cubic-bezier(.45,0,.18,1);
+  }
+  .header-more-menu { transform-origin: bottom left; }
+  #options { transform-origin: bottom right; }
+  :is(.header-more-menu, #options)[hidden] { translate: 0 12px; scale: .87; transform: skewX(-6deg); clip-path: inset(85% 0 0 round 10px); }
+  @starting-style {
+    :is(.modal, .ts-modal, .header-more-menu, #options):not([hidden]), dialog[open] { opacity: 0; }
+    :is(.header-more-menu, #options):not([hidden]) { translate: 0 12px; scale: .87; transform: skewX(-6deg); clip-path: inset(85% 0 0 round 10px); }
+  }
+}

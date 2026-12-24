@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self'; script-src 'self'"
+    />
+    <title>Worklog Buddy · Check in</title>
+    <link rel="stylesheet" href="timeRangePicker.css" />
+    <link rel="stylesheet" href="timeInputs.css" />
+    <link rel="stylesheet" href="nag.css" />
+  </head>
+  <body>
+    <section id="agenda" aria-labelledby="agenda-heading" hidden>
+      <div class="pet-calendar-head">
+        <strong id="agenda-heading">Today’s calendar</strong>
+        <span id="agenda-count"></span>
+        <button id="pet-refresh" aria-label="Refresh calendar" aria-description="Refresh today’s suggestions.">↻</button>
+        <button id="agenda-close" aria-label="Collapse calendar" aria-description="Hide today’s suggestions.">⌄</button>
+      </div>
+      <div id="pet-calendar-list" aria-live="polite"></div>
+    </section>
+    <header>
+      <button id="close" aria-label="Snooze and close" title="Snooze and close (Esc)">×</button>
+      <h1>What are you working on?</h1>
+      <div id="event-context" hidden>
+        <button id="event-back">‹ Calendar</button>
+        <span id="event-time"></span>
+        <strong id="event-title"></strong>
+      </div>
+      <div class="day-line">
+        <div id="today"></div>
+        <button id="calendar-toggle" aria-controls="agenda" aria-expanded="false"
+          aria-description="Show or hide today’s calendar suggestions.">Calendar ⌃</button>
+      </div>
+    </header>
+    <section id="browse" hidden>
+      <input
+        id="search"
+        type="search"
+        aria-label="Search topics"
+        placeholder="Issue, customer or project"
+      />
+      <nav aria-label="Filter topics">
+        <button data-view="all" aria-pressed="true">All</button>
+        <button data-view="pinned">Pinned</button>
+        <button data-view="recent">Recent</button>
+        <button data-view="assigned">Assigned</button>
+        <button data-view="projects">Projects</button>
+      </nav>
+      <div id="scope" hidden>
+        <button id="clear-project" aria-label="Clear project filter"></button>
+        <button id="later" aria-description="Check in to this project now and choose the Jira issue during review.">Choose issue later</button>
+      </div>
+    </section>
+    <div id="match-label" hidden></div>
+    <div id="notice" role="status"></div>
+    <button id="retry" aria-description="Try loading topics again." hidden>Retry</button>
+    <main id="issues" aria-label="Topics"></main>
+    <div id="tools">
+      <button id="find" aria-description="Search for a different topic.">
+        <span class="glass" aria-hidden="true"></span><span id="find-label">Find topic…</span
+        ><span id="count" aria-live="polite"></span>
+      </button>
+      <button id="project" aria-description="Filter recent topics by project.">Project ›</button>
+    </div>
+    <section id="event-editor" aria-label="Log calendar work" hidden>
+      <button id="change-event-issue" aria-description="Choose another Jira issue.">
+        <span id="event-issue"></span><span>Change</span>
+      </button>
+      <div id="event-range"></div>
+      <textarea id="event-description" rows="2" aria-label="Work description"></textarea>
+      <div id="event-result" role="status"></div>
+    </section>
+    <div id="event-actions" hidden>
+      <button id="event-checkin" aria-description="Check in at the current time without logging a time range.">Check in now</button>
+      <button id="event-log" disabled aria-description="Choose a time range.">Log to Tempo</button>
+    </div>
+    <footer>
+      <button id="undo" hidden>Undo last change</button>
+      <button id="snooze" hidden>Snooze</button>
+      <button id="more" aria-description="Review time, log manually or pause tracking." aria-expanded="false" aria-controls="options">
+        More <span aria-hidden="true">⌄</span>
+      </button>
+    </footer>
+    <section id="options" hidden>
+      <div id="reminder-info" hidden>
+        <span></span>
+        <progress aria-label="Time until the next reminder" max="1"></progress>
+      </div>
+      <button id="event-draft" hidden aria-description="Open this event and issue in Log Work to start a new draft.">Draft in Log Work ↗</button>
+      <button data-action="review">Review time</button>
+      <button data-action="manual">Log work manually</button>
+      <button data-action="clock">Clock in</button>
+      <button data-action="finish">Finish for today</button>
+      <button data-action="resume" hidden>Resume work</button>
+      <button data-action="pause">Pause work</button>
+      <button data-action="hidePet" hidden>Hide pet</button>
+    </section>
+    <script src="reviewStatus.js"></script>
+    <script src="calendarHints.js"></script>
+    <script src="popupCalendar.js"></script>
+    <script src="buttonHelp.js"></script>
+    <script src="../src/timeRules.js"></script>
+    <script src="availability.js"></script>
+    <script src="timeGrid.js"></script>
+    <script src="timeRangePicker.js"></script>
+    <script src="worklogEditor.js"></script>
+    <script src="nag.js"></script>
+  </body>
+</html>

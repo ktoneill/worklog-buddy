@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'"
+    />
+    <title>Submit to Tempo</title>
+    <link rel="stylesheet" href="submission.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Submit to Tempo</h1>
+      <strong id="total"></strong>
+    </header>
+    <div id="context"></div>
+    <ul aria-label="Time by project" id="projects"></ul>
+    <footer>
+      <div class="buttons">
+        <button id="cancel" aria-description="Return to Review without submitting anything.">Cancel</button>
+        <button id="wait" aria-pressed="false">Wait</button>
+        <button id="submit" aria-description="Submit the displayed hours now without waiting for the countdown.">Submit (3s)</button>
+      </div>
+    </footer>
+    <script src="buttonHelp.js"></script>
+    <script src="submission.js"></script>
+  </body>
+</html>

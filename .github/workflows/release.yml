@@ -1,0 +1,114 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  prepare:
+    name: Prepare draft release
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Create draft release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          release_state=$(gh release view "$TAG_NAME" --json isDraft --jq .isDraft 2>/dev/null || true)
+          if [ "$release_state" = "false" ]; then
+            echo "::error::Release $TAG_NAME is already published; refusing to replace its assets."
+            exit 1
+          fi
+          if [ "$release_state" = "true" ]; then
+            gh release edit "$TAG_NAME" \
+              --title "Worklog Buddy $TAG_NAME" \
+              --notes-file RELEASE_NOTES.md
+          else
+            gh release create "$TAG_NAME" \
+              --verify-tag \
+              --draft \
+              --title "Worklog Buddy $TAG_NAME" \
+              --notes-file RELEASE_NOTES.md
+          fi
+
+  build:
+    name: Build ${{ matrix.name }}
+    needs: prepare
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: macOS Apple Silicon
+            os: macos-15
+            script: npm run dist:mac
+            asset: dist/*.dmg
+          - name: Windows
+            os: windows-latest
+            script: npm run dist:win
+            asset: dist/*.exe
+          - name: Linux
+            os: ubuntu-latest
+            script: npm run dist:linux
+            asset: dist/*.AppImage
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "22.12"
+          cache: npm
+
+      - name: Install Linux native dependencies
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libsecret-1-dev
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Test
+        run: npm test
+
+      - name: Build unsigned macOS installer
+        if: runner.os == 'macOS'
+        run: ${{ matrix.script }}
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+
+      - name: Build installer
+        if: runner.os != 'macOS'
+        run: ${{ matrix.script }}
+
+      - name: Upload installer to draft release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG_NAME: ${{ github.ref_name }}
+        run: gh release upload "$TAG_NAME" ${{ matrix.asset }} --clobber
+
+  publish:
+    name: Publish GitHub release
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG_NAME: ${{ github.ref_name }}
+        run: gh release edit "$TAG_NAME" --draft=false --latest

@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data: https:;" />
+    <title>Worklog Buddy Settings</title>
+    <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="timeInputs.css"></head>
+  <body>
+    <div class="settings-window app-shell">
+      <aside class="action-rail" aria-label="Worklog Buddy tabs">
+        <button class="rail-brand" type="button" aria-label="Open check-in with your pet" title="Open check-in with your pet">
+          <img src="../tempobot.png" alt="">
+        </button>
+        <nav class="rail-nav" data-page="settings">        </nav>
+        <div class="rail-spacer"></div>
+        <button class="rail-action rail-action-icon" id="btn-close-top" title="Close" type="button" aria-label="Close">✕</button>
+      </aside>
+
+      <main class="settings app-main">
+      <div class="page-titlebar settings-titlebar">
+        <div>
+          <h1>Settings</h1>
+          <div class="page-subtitle">Configure Jira, Tempo, calendar context, reminders, shortcuts, and diagnostics.</div>
+        </div>
+      </div>
+
+<nav class="settings-tabs"><button class="btn" data-page="Connections">Connections</button><button class="btn" data-page="Reminders">Reminders</button><button class="btn" data-page="Appearance">Appearance</button><button class="btn" data-page="Advanced">Advanced</button><button class="btn" data-page="Recovery">Recovery</button></nav>
+<section data-settings="Recovery" hidden>
+  <h2>Recover time and history</h2>
+  <p id="recovery-account"></p>
+  <button class="btn" id="reload-recovery">Refresh</button>
+  <p role="status" id="recovery-status"></p>
+  <h3>Unconfirmed changes</h3>
+  <p>Recheck a save, edit or deletion without sending it again. For check-ins, timers and imported drafts, use Review time.</p>
+  <div id="recovery-attempts"></div>
+  <h3>Older records</h3>
+  <p>Restore only records you recognize as yours. Originals stay on this device.</p>
+  <div id="recovery-records"></div>
+</section>
+<section data-settings="Connections" hidden><p>Try a check-in before connecting Jira. Sample choices don’t log time.</p>
+<button class="btn" id="preview-picker" aria-description="Try a sample check-in without recording time.">Preview check-in</button>
+<dialog id="sample-picker"><form method="dialog"><h2>What are you working on?</h2>
+<button class="btn" value="APP-101"><strong>Design onboarding checklist</strong><span>APP-101 · Worklog Buddy App</span></button>
+<button class="btn" value="DOC-21"><strong>Write troubleshooting notes</strong><span>DOC-21 · Documentation</span></button>
+<button class="btn" value="">Close</button></form></dialog>
+<span id="sample-result" role="status"></span>
+<p class="hint">Tests use the values below. Changes apply only when you save.</p>
+      <h2>Demo mode</h2>
+      <label class="checkbox">
+        <input type="checkbox" id="demoMode" />
+        Use demo data
+        <span class="hint">Bypasses Jira and Tempo credentials with local sample projects, issues, worklogs, and board data. Useful for demos and screenshots.</span>
+      </label>
+
+      <h2>Jira</h2>
+      <div class="field">
+        <label for="jiraAuthMode">Authentication mode</label>
+        <select id="jiraAuthMode">
+          <option value="pat">API token (current)</option>
+          <option value="oauth" disabled>OAuth 2.0 3LO (planned)</option>
+        </select>
+        <div class="hint">API tokens remain supported for personal use. OAuth is reserved in settings for a future distributed build.</div>
+      </div>
+      <div class="field">
+        <label for="jiraBaseUrl">Base URL</label>
+        <input type="text" id="jiraBaseUrl" placeholder="https://your-org.atlassian.net" />
+        <div class="hint">Your Atlassian Cloud site URL.</div>
+      </div>
+      <div class="field">
+        <label for="jiraEmail">Atlassian account email</label>
+        <input type="text" id="jiraEmail" placeholder="you@example.com" />
+      </div>
+      <div class="field">
+        <label for="jiraToken">API token</label>
+        <div class="token-row">
+          <input type="password" id="jiraToken" placeholder="(unchanged — leave blank to keep)" />
+          <button class="btn" id="btn-test-jira" aria-description="Test these Jira details without saving them.">Test</button>
+        </div>
+        <div class="hint">
+          Create one at
+          <a href="https://id.atlassian.com/manage-profile/security/api-tokens" target="_blank" rel="noopener">
+            id.atlassian.com → API tokens</a>. Stored in your OS keychain.
+        </div>
+        <div class="test-result" id="jira-test"></div>
+      </div>
+
+      <h2>Kanban Board</h2>
+      <div class="field">
+        <label for="kanbanBoardId">Board ID</label>
+        <div class="token-row">
+          <input type="text" id="kanbanBoardId" placeholder="4242" />
+          <button class="btn" id="btn-test-board" aria-description="Check the board ID using the Jira details on this page." type="button">Test</button>
+        </div>
+        <div class="hint">
+          Find your board ID in the Jira board URL:
+          <span class="kbd">.../boards/{boardId}</span>
+        </div>
+        <div class="hint">
+          Example:
+          <span class="kbd">https://example.atlassian.net/jira/software/c/projects/DEMO/boards/4242</span>
+          → Board ID: <span class="kbd">4242</span>
+        </div>
+        <div class="test-result" id="board-test"></div>
+      </div>
+
+      <h2>Tempo</h2>
+      <div class="field">
+        <label for="tempoAuthMode">Authentication mode</label>
+        <select id="tempoAuthMode">
+          <option value="token">API token (current)</option>
+          <option value="oauth" disabled>OAuth 2.0 (planned)</option>
+        </select>
+        <div class="hint">Token auth is active today; OAuth can be layered in without changing the app-facing integration model.</div>
+      </div>
+      <div class="field">
+        <label for="tempoBaseUrl">API base URL</label>
+        <input type="text" id="tempoBaseUrl" placeholder="https://api.tempo.io" />
+        <div class="hint">
+          US: <span class="kbd">https://api.tempo.io</span> · EU:
+          <span class="kbd">https://api.eu.tempo.io</span>. Must match your Tempo data region.
+        </div>
+      </div>
+      <div class="field">
+        <label for="tempoToken">API token</label>
+        <div class="token-row">
+          <input type="password" id="tempoToken" placeholder="(unchanged — leave blank to keep)" />
+          <button class="btn" id="btn-test-tempo" aria-description="Test the Tempo address and token without saving them.">Test</button>
+        </div>
+        <div class="hint">
+          In Tempo: <em>Settings → Data Access → API Integration → New Token</em>.
+          Give it the <strong>Worklogs</strong> scope with <strong>Manage</strong> access (covers GET + POST).
+          Stored in your OS keychain.
+        </div>
+        <div class="test-result" id="tempo-test"></div>
+      </div>
+
+      <h2>Published calendar</h2>
+      <div class="field">
+        <label for="calendarIcsUrl">Published ICS URL</label>
+        <div class="token-row">
+          <input
+            type="password"
+            id="calendarIcsUrl"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Paste an HTTPS .ics subscription URL"
+          />
+          <button class="btn" id="btn-test-calendar" aria-description="Check the calendar feed without saving the URL." type="button">Test</button>
+          <button class="btn" id="btn-clear-calendar" aria-description="Remove the saved calendar link when you click Save." type="button">Clear</button>
+        </div>
+        <div class="hint">
+          Use a read-only published calendar link. The URL grants access to the
+          feed, so Worklog Buddy stores it in your OS keychain and never includes it
+          in diagnostics. Leave this blank to keep the saved URL.
+        </div>
+        <div class="test-result" id="calendar-test"></div>
+      </div>
+      <label class="checkbox">
+        <input type="checkbox" id="calendarIncludePeople" />
+        Allow organizer and attendee names in calendar activities
+        <span class="hint">Off by default. Email addresses may be used when the feed has no display name.</span>
+      </label>
+      <label class="checkbox">
+        <input type="checkbox" id="calendarIncludeBody" />
+        Allow event descriptions in calendar activities
+        <span class="hint">Off by default. Descriptions can contain meeting links or other private details.</span>
+      </label>
+
+</section><section data-settings="Reminders" hidden><p id="next-fire"></p>      <h2>Reminders</h2>
+      <label class="checkbox">
+        <input type="checkbox" id="remindersEnabled" />
+        Periodic reminders enabled
+      </label>
+      <label class="checkbox">
+        <input type="checkbox" id="autoOpenOnReminder" />
+        Show the quick topic picker automatically
+        <span class="hint">Turn off for presentations. Use Check in now from the tray when ready.</span>
+      </label>
+      <label class="checkbox">
+        <input type="checkbox" id="reminderNotification" />
+        Show a system notification when the picker is off
+        <span class="hint">Click to choose a topic. With both options off, only the tray countdown changes.</span>
+      </label>
+      <label class="checkbox">
+        <input type="checkbox" id="launchAtLogin" />
+        Launch at login
+      </label>
+      <div class="row-inline">
+        <div class="field">
+          <label for="reminderMinutes">Reminder every (minutes)</label>
+          <input type="number" id="reminderMinutes" min="5" step="5" />
+        </div>
+        <div class="field">
+          <label for="dailyTargetHours">Daily target hours</label>
+          <input type="number" id="dailyTargetHours" min="0.25" max="24" step="0.25" />
+          <div class="hint">Only confirmed Tempo worklogs count. Drafts and a running timer do not.</div>
+        </div>
+      </div>
+      <div class="row-inline">
+        <div class="field">
+          <label for="maxDailyHours">Max hours per day</label>
+          <input type="number" id="maxDailyHours" required min="0.25" max="24" step="0.25" value="8">
+        </div>
+        <div class="field">
+          <label for="maxWeeklyHours">Max hours per week</label>
+          <input type="number" id="maxWeeklyHours" required min="0.25" max="168" step="0.25" value="40">
+        </div>
+      </div>
+      <div class="hint">Fill gap subtracts logged and pending time from these limits. Weeks start Monday. You can still select longer hours manually.</div>
+      <div class="row-inline">
+        <div class="field">
+          <label for="defaultLogHours">Default worklog hours</label>
+          <input type="number" id="defaultLogHours" min="0.25" step="0.25" />
+          <div class="hint">Time is logged in quarter-hour increments.</div>
+        </div>
+      </div>
+      <div class="row-inline">
+        <div class="field">
+          <label for="nagExpandSeconds">Show more topics after (seconds)</label>
+          <input type="number" id="nagExpandSeconds" min="0" max="3600" step="1" required aria-describedby="nag-expand-hint" />
+          <div class="hint" id="nag-expand-hint">Hover over a check-in to see more topics. Use 0 for instant expansion or scroll at any time. Applies to the next check-in.</div>
+        </div>
+      </div>
+      <div class="row-inline">
+        <div class="field">
+          <label for="nagAutoDismissSeconds">Check-in timeout (seconds)</label>
+          <input type="number" id="nagAutoDismissSeconds" min="0" step="15" />
+          <div class="hint">An unanswered check-in closes after this many seconds. Use 0 to keep it open. Closing the picker or pressing Escape snoozes it. Escape first backs out of a filter.</div>
+        </div>
+        <div class="field">
+          <label for="nagEmergencySnoozeMinutes">Timeout snooze (minutes)</label>
+          <input type="number" id="nagEmergencySnoozeMinutes" min="1" step="1" />
+          <div class="hint">Delay before the next reminder after a timeout.</div>
+        </div>
+      </div>
+
+      <h3>Working hours</h3>
+      <label class="checkbox">
+        <input type="checkbox" id="workingHoursEnabled" />
+        Only remind during working hours
+        <span class="hint">When enabled, reminders are suppressed outside the window below and resume automatically when it opens.</span>
+      </label>
+      <div class="row-inline">
+        <div class="field">
+          <label for="workingHoursStart">Start hour (0–23)</label>
+          <input type="number" id="workingHoursStart" min="0" max="23" step="1" />
+          <div class="hint">Default: 9 (9 AM)</div>
+        </div>
+        <div class="field">
+          <label for="workingHoursEnd">End hour (0–24)</label>
+          <input type="number" id="workingHoursEnd" min="1" max="24" step="1" />
+          <div class="hint">Default: 18 (6 PM). Exclusive — reminders stop before this hour.</div>
+        </div>
+      </div>
+      <div class="field working-days">
+        <label>Active days</label>
+        <div class="weekday-grid" role="group" aria-label="Working days">
+          <label class="weekday-toggle"><input type="checkbox" data-day="0" /><span>Sun</span></label>
+          <label class="weekday-toggle"><input type="checkbox" data-day="1" /><span>Mon</span></label>
+          <label class="weekday-toggle"><input type="checkbox" data-day="2" /><span>Tue</span></label>
+          <label class="weekday-toggle"><input type="checkbox" data-day="3" /><span>Wed</span></label>
+          <label class="weekday-toggle"><input type="checkbox" data-day="4" /><span>Thu</span></label>
+          <label class="weekday-toggle"><input type="checkbox" data-day="5" /><span>Fri</span></label>
+          <label class="weekday-toggle"><input type="checkbox" data-day="6" /><span>Sat</span></label>
+        </div>
+        <div class="hint">Weekdays are enabled by default. Uncheck any day you do not want reminders to run.</div>
+      </div>
+
+      <h3>Idle &amp; sleep detection</h3>
+      <div class="field">
+        <label for="idleThresholdMinutes">Pause reminders when idle for (minutes)</label>
+        <input type="number" id="idleThresholdMinutes" min="0" step="1" />
+        <div class="hint">0 disables idle detection. When the system wakes or you return, the reminder clock resets from that moment. Sleep / screen-lock is always detected regardless of this setting.</div>
+      </div>
+
+</section><section data-settings="Appearance" hidden><h2>Appearance</h2>      <div class="field">
+        <label for="themePreference">Theme</label>
+        <select id="themePreference">
+          <option value="system">Follow system</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </div>
+        <div class="field">
+          <label class="checkbox">
+            <input type="checkbox" id="petVisible" />
+            Show the desktop pet beside check-ins
+          </label>
+          <div class="hint">Drag your pet to choose where check-ins appear.</div>
+        </div>
+        <div class="field">
+          <label for="pet-name">Pet name</label>
+          <input id="pet-name" type="text" maxlength="40" value="Tempo" />
+          <div class="token-row">
+            <button class="btn" type="button" id="btn-pet-rename">Save name</button>
+            <button class="btn" type="button" id="btn-pet-import">Choose image…</button>
+            <button class="btn" type="button" id="btn-pet-reset">Restore Tempo</button>
+          </div>
+          <div class="hint">Use a PNG or JPEG (up to 5 MB). Custom pets use a static image; the default Tempo pet retains its animations. Artwork stays on this computer.</div>
+          <p class="test-result" id="pet-appearance-status" aria-live="polite"></p>
+        </div>
+</section><section data-settings="Advanced" hidden>      <h2>Issue queries</h2>
+      <div class="hint queries-hint">
+          Chain multiple JQL queries or imported Jira filters. The popover
+          shows the <strong>union</strong> of issues returned by every
+          <em>enabled</em> entry. Example JQL:
+          <span class="kbd">assignee = currentUser() AND sprint in openSprints()</span>
+      </div>
+      <div class="queries-toolbar">
+        <button class="btn" id="btn-add-query" type="button">+ Add query</button>
+        <button class="btn" id="btn-import-filter" type="button">Import from my Jira filters…</button>
+      </div>
+      <div class="queries-list" id="queries-list"></div>
+      <div class="queries-empty hint" id="queries-empty" hidden>
+        No queries configured. Add one above — or leave empty to fall back to the legacy JQL below.
+      </div>
+
+      <details class="legacy-jql">
+        <summary>Legacy single-JQL fallback</summary>
+        <div class="field">
+          <label for="jql">JQL filter</label>
+          <textarea id="jql" rows="3"></textarea>
+          <div class="hint">
+            Used only when the list above is empty. Prefer the chained queries.
+          </div>
+        </div>
+      </details>
+
+      <!-- Filter picker modal -->
+      <div class="modal" id="filter-modal" hidden>
+        <div class="modal-backdrop" id="filter-modal-backdrop"></div>
+        <div class="modal-dialog" role="dialog" aria-labelledby="filter-modal-title" aria-modal="true">
+          <div class="modal-header">
+            <h2 id="filter-modal-title">Import Jira filter</h2>
+            <button class="icon-btn" id="btn-filter-close" title="Close" type="button">✕</button>
+          </div>
+          <div class="modal-body">
+            <div class="field">
+              <input type="text" id="filter-search" placeholder="Search your filters…" autocomplete="off" />
+            </div>
+            <div class="filter-list" id="filter-list">
+              <div class="hint" id="filter-list-msg">Loading filters…</div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <div class="modal-msg" id="filter-msg"></div>
+            <div class="modal-actions">
+              <button class="btn" id="btn-filter-cancel" type="button">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+<h2>Native app</h2>      <label class="checkbox">
+        <input type="checkbox" id="rendererSandboxEnabled" />
+        Enable renderer sandbox
+        <span class="hint">Recommended. If a plugin or old OS build misbehaves, disable temporarily and restart.</span>
+      </label>
+      <label class="checkbox">
+        <input type="checkbox" id="globalShortcutsEnabled" />
+        Enable global shortcuts
+        <span class="hint">Shortcuts work even when Worklog Buddy is not focused. Conflicting accelerators are reported in diagnostics.</span>
+      </label>
+      <div class="row-inline shortcut-grid">
+        <div class="field">
+          <label for="shortcut-checkIn">Check in now</label><input type="text" id="shortcut-checkIn" placeholder="CommandOrControl+Shift+J" />
+          <label for="shortcut-openLog">Open log</label>
+          <input type="text" id="shortcut-openLog" placeholder="CommandOrControl+Shift+L" />
+        </div>
+        <div class="field">
+          <label for="shortcut-openTimesheet">Open timesheet</label>
+          <input type="text" id="shortcut-openTimesheet" placeholder="CommandOrControl+Shift+T" />
+        </div>
+      </div>
+      <div class="row-inline shortcut-grid">
+        <div class="field">
+          <label for="shortcut-snooze">Snooze</label>
+          <input type="text" id="shortcut-snooze" placeholder="CommandOrControl+Shift+S" />
+        </div>
+        <div class="field">
+          <label for="shortcut-clockToggle">Clock action</label>
+          <input type="text" id="shortcut-clockToggle" placeholder="CommandOrControl+Shift+K" />
+        </div>
+      </div>
+      <div class="field">
+        <label>Deep links</label>
+        <div class="hint">Worklog Buddy registers <span class="kbd">worklogbuddy://log?issue=ABC-123</span>, <span class="kbd">worklogbuddy://timesheet</span>, <span class="kbd">worklogbuddy://kanban</span>, and <span class="kbd">worklogbuddy://settings</span>.</div>
+      </div>
+
+      <h2>Diagnostics</h2>
+      <div class="field">
+        <div class="token-row">
+          <button class="btn" id="btn-refresh-diagnostics" type="button">Refresh diagnostics</button>
+        </div>
+        <textarea id="diagnostics-output" rows="10" readonly placeholder="Diagnostics appear here."></textarea>
+      </div>
+
+</section>      <div class="footer">
+        <span id="settings-error" role="alert"></span>
+        <button class="btn" id="btn-cancel">Close</button>
+        <button class="btn btn-primary" id="btn-save" aria-description="Apply your changes across all settings sections.">Save</button>
+      </div>
+      </main>
+    </div>
+
+    <script src="actionRail.js"></script>
+    <script src="buttonHelp.js"></script>
+    <script src="timeInputs.js"></script>
+    <script src="settings.js"></script>
+  </body>
+</html>

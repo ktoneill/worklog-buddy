@@ -1,0 +1,125 @@
+.tg-grid {
+  position: relative;
+  height: clamp(130px, calc(100vh - 246px), 364px);
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  overscroll-behavior: contain;
+  user-select: none;
+  scrollbar-width: thin;
+  margin-top: 9px;
+  touch-action: pan-y;
+}
+.tg-lane {
+  position: relative;
+  margin: 16px 10px 16px 77px;
+  background: repeating-linear-gradient(to bottom, var(--line) 0 1px, transparent 1px 26px);
+}
+.tg-tick {
+  position: absolute;
+  left: -77px;
+  right: 0;
+  height: 26px;
+  transform: translateY(-50%);
+  font-size: 12px;
+  color: var(--muted);
+  padding-left: 11px;
+  line-height: 26px;
+  font-variant-numeric: tabular-nums;
+}
+.tg-hour {
+  font-weight: 700;
+  color: var(--ink);
+}
+.tg-midnight {
+  border-top: 1px solid var(--accent);
+}
+.tg-tick[aria-disabled='false'] {
+  cursor: crosshair;
+}
+.tg-tick[aria-disabled='false']:hover,
+.tg-tick:focus-visible {
+  color: var(--label);
+  font-weight: bold;
+}
+.tg-tick[aria-disabled='false']:hover:after,
+.tg-tick:focus-visible:after {
+  content: '';
+  position: absolute;
+  left: 72px;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  background: var(--accent);
+}
+.tg-block {
+  pointer-events: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  padding: 0 12px;
+  font-size: 12px;
+  border-radius: 7px;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+}
+.tg-block span {
+  position: sticky;
+  top: 6px;
+  margin: auto 0;
+}
+.tg-busy span {
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
+.tg-busy {
+  background: repeating-linear-gradient(135deg, transparent 0 5px, #7a879412 5px 8px), var(--soft);
+  color: var(--muted);
+  border: 1px solid var(--line);
+}
+.tg-selected {
+  background: var(--active);
+  border: 1px solid var(--accent);
+  color: var(--label);
+  border-left-width: 4px;
+  font-weight: 650;
+}
+.tg-selected:before,
+.tg-selected:after {
+  content: '';
+  position: absolute;
+  left: calc(50% - 14px);
+  width: 28px;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--accent);
+  top: -2px;
+}
+.tg-selected:after {
+  top: auto;
+  bottom: -2px;
+}
+.tg-point {
+  border-width: 1px;
+  padding: 0;
+}
+
+.tg-tick.tg-resize:before {
+  content: '';
+  position: absolute;
+  left: calc(50% - 2px);
+  width: 83px;
+  height: 18px;
+  top: 4px;
+  cursor: ns-resize;
+}
+.tg-tick:focus-visible {
+  outline: 0;
+}
+.tg-tick:focus-visible:after {
+  background: var(--focus);
+}
