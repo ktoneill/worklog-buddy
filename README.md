@@ -4,7 +4,9 @@
 
 Worklog Buddy is an independent, cross-platform Electron application that makes time tracking a small part of your workflow instead of an end-of-day reconstruction. Built around Jira Cloud and Tempo Timesheets, it combines reminders, live timers, calendar hints, and a reviewable worklog ledger.
 
-![Log work with synthetic data](docs/screenshots/log-dialog.png)
+<img src="docs/screenshots/reminder-demo.png" alt="Actual Worklog Buddy desktop check-in with synthetic Jira topics" width="430" />
+
+*The check-in asks what you're working on, shows the active topic and today's logged time, and lets you switch, search, or snooze without leaving your work. All screenshots use synthetic data.*
 
 ### Why I built it
 
@@ -49,6 +51,16 @@ Run the app with synthetic data and an isolated temporary profile, without Jira 
 npm ci
 npm run demo
 ```
+
+### A quick look at the workflow
+
+**Check-in and calendar context**
+
+<img src="docs/screenshots/reminder-calendar-demo.png" alt="The check-in with synthetic calendar events" width="430" />
+
+**Review or log a time entry**
+
+![Log work with synthetic data](docs/screenshots/log-dialog.png)
 
 ![Calendar-based time review (synthetic data)](docs/screenshots/timesheet-calendar-blocks-demo.png)
 

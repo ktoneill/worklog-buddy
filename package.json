@@ -27,7 +27,8 @@
     "dist:win": "electron-builder --win --publish never",
     "dist:linux": "electron-builder --linux --publish never",
     "demo": "electron . --preview-forms",
-    "smoke:pet": "node scripts/pet-smoke.cjs"
+    "smoke:pet": "node scripts/pet-smoke.cjs",
+    "screenshots:reminder": "node scripts/capture-reminder.cjs"
   },
   "dependencies": {
     "electron-store": "^8.2.0",

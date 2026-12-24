@@ -5,6 +5,12 @@ Tempo without opening Jira for every entry. It can remind you on a schedule,
 show the Jira issues you care about, start a live clock session, and review or
 adjust your recent Tempo worklogs.
 
+## Check-in at a glance
+
+<img src="docs/screenshots/reminder-demo.png" alt="Reminder with demo topics" width="420" />
+
+Choose the current topic to continue, switch to another topic, or snooze. Open Calendar for synthetic calendar hints in demo mode.
+
 ## Install Worklog Buddy
 
 The showcase starts as source. Install Node.js 22.12+, then use `npm ci` and `npm run demo` for a synthetic, isolated session. Use `npm start` to configure a real account. Fresh installers can be built using the README instructions.
